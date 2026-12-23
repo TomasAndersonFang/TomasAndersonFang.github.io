@@ -70,5 +70,9 @@ layout: default
     {% endif %}
 
     <!-- Social (moved to header) -->
+
+    {% if page.permalink == '/' %}
+      {% include visitor_counter.liquid %}
+    {% endif %}
   </article>
 </div>

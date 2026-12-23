@@ -493,3 +493,28 @@ footer.sticky-bottom {
   pointer-events: none;
   animation: mw-bubble 3s ease forwards;
 }
+
+// Visitor counter
+
+.visitor-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2.5rem auto 0;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--mw-line);
+  border-radius: 999px;
+  background: var(--mw-soft);
+  color: var(--global-text-color-light);
+  font-size: 0.9rem;
+
+  &[hidden] { display: none; }
+
+  svg { flex: none; }
+  strong { color: var(--mw-gold); font-variant-numeric: tabular-nums; }
+  .visitor-petals { fill: var(--petal); }
+  .visitor-core { fill: var(--petal-edge); }
+}
