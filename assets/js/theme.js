@@ -185,8 +185,8 @@ let transTheme = () => {
 
 let initTheme = (theme) => {
   if (theme == null || theme == "null") {
-    // Default to light theme regardless of OS preference
-    theme = "light";
+    // Default to the night theme regardless of OS preference
+    theme = "dark";
   }
 
   setTheme(theme);

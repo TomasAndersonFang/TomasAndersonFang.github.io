@@ -9,19 +9,21 @@
   --mw-line: rgba(63, 98, 173, 0.18);
   --mw-shadow: 0 6px 24px rgba(41, 62, 112, 0.09);
 
-  --sky-top: #a9c3ee;
-  --sky-mid: #d6e2f7;
-  --sky-low: #fbf3e4;
-  --moon: #fffdf5;
-  --glow: #ffffff;
-  --circle: #ffffff;
-  --meteor: #ffffff;
-  --hill-far: #b4cbe0;
-  --hill-mid: #8db5a8;
-  --hill-near: #5d9080;
-  --stem: #3f7263;
-  --petal: #4a74cf;
-  --petal-edge: #cfddfa;
+  --sky-top: #5b5a9e;
+  --sky-mid: #d98fae;
+  --sky-low: #ffd3a1;
+  --moon: #fff3d6;
+  --glow: #ffe2a8;
+  --circle: #ffe3a3;
+  --meteor: #fff6e0;
+  --hill-far: #a77fae;
+  --hill-mid: #75639c;
+  --hill-near: #4c4a80;
+  --stem: #5a6a8c;
+  --petal: #5b7fe0;
+  --petal-edge: #ffe9d6;
+  --sigil: #c08a2e;
+  --margin-glow: rgba(255, 176, 128, 0.34);
   --staff: #8a3b35;
 }
 
@@ -44,6 +46,8 @@ html[data-theme="dark"] {
   --stem: #35588a;
   --petal: #7ba2f5;
   --petal-edge: #dbe6ff;
+  --sigil: #9db8f2;
+  --margin-glow: rgba(74, 98, 178, 0.28);
   --staff: #b5615a;
 }
 
@@ -69,7 +73,7 @@ html[data-theme="dark"] {
   .glow-out { stop-color: var(--glow); stop-opacity: 0; }
 
   .moon { fill: var(--moon); }
-  .stars { fill: #fff; opacity: 0; }
+  .stars { fill: #fff; opacity: 0.4; }
   .magic-circle {
     fill: none;
     stroke: var(--circle);
@@ -345,8 +349,8 @@ footer.sticky-bottom {
     overflow: hidden;
     pointer-events: none;
 
-    &.left { left: 0; }
-    &.right { right: 0; }
+    &.left { left: 0; background: radial-gradient(ellipse 100% 52% at 0 100%, var(--margin-glow), transparent); }
+    &.right { right: 0; background: radial-gradient(ellipse 100% 52% at 100% 100%, var(--margin-glow), transparent); }
 
     svg {
       position: absolute;
@@ -374,9 +378,9 @@ footer.sticky-bottom {
     }
     .sigil {
       fill: none;
-      stroke: var(--global-theme-color);
+      stroke: var(--sigil);
       stroke-width: 1.2;
-      opacity: 0.28;
+      opacity: 0.42;
       animation: mw-spin 40s linear infinite;
       transition: opacity 0.4s ease, stroke-width 0.4s ease;
     }
