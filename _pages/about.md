@@ -23,7 +23,7 @@ I am a Ph.D. Candidate in the [Department of Computer Science](https://www.csc.n
 
 My research lies at the intersection of **large language models** and **software engineering**. I work on both sides of this relationship: applying LLMs to automate software engineering tasks such as program repair, code optimization, and vulnerability detection (**AI4SE**), and studying the reliability and robustness of LLMs themselves when deployed for code-related tasks (**SE4AI**). I am broadly interested in building more trustworthy and capable AI systems for software development.
 
-In my leisure time, I enjoy Japanese Anime and channeling my creativity into writing novels. Additionally, I have a passion for exploring different computer games. A heartfelt thanks to my sweetheart Kiki, whose generosity has expanded my gaming adventures with numerous new additions to my collection.
+In my leisure time, I enjoy Japanese anime (*Frieren: Beyond Journey's End* is a favorite, hence the blue flowers and meteors on this page) and channeling my creativity into writing novels. Additionally, I have a passion for exploring different computer games. A heartfelt thanks to my sweetheart Kiki, whose generosity has expanded my gaming adventures with numerous new additions to my collection.
 
 <!-- Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](http://reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
 

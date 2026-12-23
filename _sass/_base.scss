@@ -859,7 +859,7 @@ footer.sticky-bottom {
           &:hover {
             color: var(--global-theme-color);
             border-color: var(--global-theme-color);
-            background-color: rgba(26, 138, 125, 0.05);
+            background-color: var(--mw-soft);
           }
         }
       }

@@ -1,0 +1,330 @@
+/*******************************************************************************
+ * "Moon-weed" look: palette accents, home banner and component polish.
+ * Original motifs inspired by Frieren: Beyond Journey's End.
+ ******************************************************************************/
+
+:root {
+  --mw-gold: #a97c2c;
+  --mw-soft: rgba(63, 98, 173, 0.08);
+  --mw-line: rgba(63, 98, 173, 0.18);
+  --mw-shadow: 0 6px 24px rgba(41, 62, 112, 0.09);
+
+  --sky-top: #a9c3ee;
+  --sky-mid: #d6e2f7;
+  --sky-low: #fbf3e4;
+  --moon: #fffdf5;
+  --glow: #ffffff;
+  --circle: #ffffff;
+  --meteor: #ffffff;
+  --hill-far: #b4cbe0;
+  --hill-mid: #8db5a8;
+  --hill-near: #5d9080;
+  --stem: #3f7263;
+  --petal: #4a74cf;
+  --petal-edge: #cfddfa;
+  --staff: #8a3b35;
+}
+
+html[data-theme="dark"] {
+  --mw-gold: #dfc07c;
+  --mw-soft: rgba(157, 184, 242, 0.09);
+  --mw-line: rgba(157, 184, 242, 0.2);
+  --mw-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+
+  --sky-top: #0b1027;
+  --sky-mid: #1b2752;
+  --sky-low: #45568f;
+  --moon: #f6f0d9;
+  --glow: #a9bff5;
+  --circle: #c3d3ff;
+  --meteor: #ffffff;
+  --hill-far: #26346a;
+  --hill-mid: #1c2a52;
+  --hill-near: #131d3b;
+  --stem: #35588a;
+  --petal: #7ba2f5;
+  --petal-edge: #dbe6ff;
+  --staff: #b5615a;
+}
+
+// Banner
+
+.moonweed-hero {
+  height: 260px;
+  overflow: hidden;
+  background: var(--sky-mid);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sky-top { stop-color: var(--sky-top); }
+  .sky-mid { stop-color: var(--sky-mid); }
+  .sky-low { stop-color: var(--sky-low); }
+  .trail-head { stop-color: var(--meteor); }
+  .trail-tail { stop-color: var(--meteor); stop-opacity: 0; }
+  .glow-in { stop-color: var(--glow); stop-opacity: 0.55; }
+  .glow-out { stop-color: var(--glow); stop-opacity: 0; }
+
+  .moon { fill: var(--moon); }
+  .stars { fill: #fff; opacity: 0; }
+  .magic-circle {
+    fill: none;
+    stroke: var(--circle);
+    stroke-width: 1.1;
+    opacity: 0.6;
+    animation: mw-spin 160s linear infinite;
+  }
+
+  .hill.far { fill: var(--hill-far); }
+  .hill.mid { fill: var(--hill-mid); }
+  .hill.near { fill: var(--hill-near); }
+
+  .shaft { stroke: var(--staff); stroke-width: 4; stroke-linecap: round; }
+  .crescent { fill: #dcb45c; }
+  .gem-ring { fill: #f0d590; }
+  .gem { fill: #c8323c; }
+  .ribbon { fill: var(--petal-edge); }
+
+  .stem { fill: none; stroke: var(--stem); stroke-width: 1.6; }
+  .flowers.back { opacity: 0.8; }
+
+  .petal-drift { fill: var(--petal); opacity: 0; animation: mw-drift 14s linear infinite; }
+  .meteor { opacity: 0; animation: mw-meteor 9s ease-in infinite; }
+
+  @for $i from 1 through 6 {
+    .m#{$i} { animation-delay: #{$i * 1.45 - 1.4}s; }
+    .d#{$i} { animation-delay: #{$i * -2.3}s; }
+  }
+}
+
+html[data-theme="dark"] .moonweed-hero {
+  .stars { opacity: 0.85; }
+  .twinkle { animation: mw-twinkle 4s ease-in-out infinite alternate; }
+}
+
+@keyframes mw-spin { to { transform: rotate(360deg); } }
+@keyframes mw-twinkle { to { opacity: 0.25; } }
+@keyframes mw-meteor {
+  0% { opacity: 0; transform: translateX(140px); }
+  4% { opacity: 0.95; }
+  14%, 100% { opacity: 0; transform: translateX(-160px); }
+}
+@keyframes mw-drift {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  15%, 70% { opacity: 0.75; }
+  100% { opacity: 0; transform: translate(150px, 90px) rotate(320deg); }
+}
+
+@media (max-width: 576px) {
+  .moonweed-hero { height: 170px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moonweed-hero * { animation: none !important; }
+  .moonweed-hero .meteor { opacity: 0.7; }
+}
+
+// Page furniture
+
+.navbar.navbar-light .navbar-nav .nav-item .nav-link {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--mw-gold);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+  }
+
+  &:hover::after { transform: scaleX(1); }
+}
+
+.navbar.navbar-light .navbar-nav .nav-item.active > .nav-link {
+  font-weight: 600;
+
+  &::after { transform: scaleX(1); }
+}
+
+.post article > h2,
+.post article > .clearfix > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 2.5rem 0 1.1rem;
+  font-size: 1.5rem;
+  text-transform: capitalize;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 1.35rem;
+    height: 1.35rem;
+    background: url("../img/moonweed.svg") center / contain no-repeat;
+  }
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--mw-line), transparent);
+  }
+}
+
+.post-header .post-title { font-size: 2.4rem; }
+
+.profile img.rounded { border-radius: 14px !important; }
+
+.navbar.fixed-top { min-height: 57px; }
+
+// News timeline
+
+.news {
+  .table-responsive {
+    max-height: 340px !important;
+    padding: 0.25rem 0;
+  }
+
+  table { margin-bottom: 0; }
+
+  tr { border-left: 2px solid var(--mw-line); }
+
+  th,
+  td {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  th {
+    position: relative;
+    padding-left: 1.25rem;
+    white-space: nowrap;
+    font-family: $font-family-monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.9;
+    color: var(--mw-gold);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0.3rem;
+      top: 1rem;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--global-theme-color);
+    }
+  }
+
+  td p { margin: 0; }
+}
+
+// Publications
+
+.publications {
+  h2.bibliography {
+    margin-bottom: 0.75rem;
+    border-top: 0;
+    border-bottom: 1px solid var(--mw-line);
+    padding: 0 0 0.25rem;
+    font-size: 1.6rem;
+    color: var(--mw-gold);
+    opacity: 0.85;
+  }
+
+  ol.bibliography li {
+    border: 1px solid var(--mw-line);
+    border-radius: 12px;
+    background: var(--global-card-bg-color);
+    padding: 1rem 1.1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      background: var(--global-card-bg-color);
+      border-color: var(--global-theme-color);
+      box-shadow: var(--mw-shadow);
+      transform: translateY(-2px);
+    }
+
+    .row > .col-sm-8 { flex: 1 1 0; max-width: 100%; }
+
+    .title {
+      font-family: $font-family-heading;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .author, .periodical { font-size: 0.92rem; }
+
+    .author > em {
+      border-bottom: 2px solid var(--mw-gold);
+      font-weight: 600;
+    }
+
+    .abbr abbr {
+      width: 100%;
+      padding: 0.4rem 0.25rem;
+      border-radius: 6px;
+      background: var(--mw-soft);
+      border: 1px solid var(--mw-line);
+      box-shadow: none;
+      color: var(--global-theme-color) !important;
+      font-family: $font-family-monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .links a.btn {
+      margin: 0.4rem 0.35rem 0 0;
+      padding: 0.15rem 0.7rem;
+      border-color: var(--mw-line);
+      border-radius: 999px;
+      box-shadow: none;
+      color: var(--global-theme-color);
+      font-size: 0.72rem;
+
+      &:hover { background: var(--mw-soft); }
+    }
+  }
+}
+
+// Footer
+
+footer.sticky-bottom {
+  border-top: 1px solid var(--mw-line);
+  padding: 24px 0;
+  font-size: 0.8rem;
+  text-align: center;
+
+  .container { color: var(--global-text-color-light); }
+}
+
+// 404: every curious mage opens the chest
+
+.mimic {
+  max-width: 300px;
+  margin: 1rem auto 2rem;
+  text-align: center;
+
+  svg { width: 100%; height: auto; overflow: visible; }
+  .lid { transform-box: fill-box; transform-origin: 50% 100%; animation: mw-chomp 2.6s ease-in-out infinite; }
+}
+
+@keyframes mw-chomp {
+  0%, 55%, 100% { transform: translateY(0); }
+  65%, 80% { transform: translateY(-13px) rotate(-3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mimic .lid { animation: none; }
+}

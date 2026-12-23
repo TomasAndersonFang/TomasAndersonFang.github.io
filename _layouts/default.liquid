@@ -13,6 +13,10 @@
     <!-- Header -->
     {% include header.liquid %}
 
+    {% if page.permalink == '/' %}
+      {% include moonweed_hero.liquid %}
+    {% endif %}
+
     <!-- Content -->
     <div class="container mt-5" role="main">
       {% if page.toc and page.toc.sidebar %}

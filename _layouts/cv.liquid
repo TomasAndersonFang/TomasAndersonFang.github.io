@@ -37,6 +37,15 @@ layout: default
             iframe.style.height = iframe.contentDocument.documentElement.scrollHeight + 'px';
           }
         }
+        // Keep the embedded CV in step with the site's light/dark theme
+        function syncCvTheme() {
+          var iframe = document.getElementById('cv-iframe');
+          if (iframe && iframe.contentDocument && iframe.contentDocument.documentElement) {
+            iframe.contentDocument.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') || 'light');
+          }
+        }
+        new MutationObserver(syncCvTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        document.getElementById('cv-iframe').addEventListener('load', syncCvTheme);
         document.getElementById('cv-iframe').addEventListener('load', resizeCvIframe);
         window.addEventListener('resize', resizeCvIframe);
       </script>

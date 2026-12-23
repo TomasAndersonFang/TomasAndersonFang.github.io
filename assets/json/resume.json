@@ -81,16 +81,28 @@
   ],
   "publications": [
     {
-      "name": "Smaller = Weaker? Benchmarking Robustness of Quantized LLMs in Code Generation",
-      "publisher": "Sen Fang, Weiyuan Ding, Antonio Mastropaolo, Bowen Xu",
+      "name": "AEGIS: From Clues to Verdicts – Graph-Guided Deep Vulnerability Reasoning via Dialectics and Meta-Auditing",
+      "publisher": "Sen Fang, Weiyuan Ding, Zhezhen Cao, Zhou Yang, Bowen Xu",
+      "releaseDate": "2026",
+      "url": "https://arxiv.org/abs/2603.20637"
+    },
+    {
+      "name": "Detecting Malicious Intents in Smart Contracts with Pre-trained Programming Language Models",
+      "publisher": "Youwei Huang, Jianwen Li, Bin Hu, Sen Fang, Yao Li, Peng Yang",
       "releaseDate": "2025",
       "url": "https://arxiv.org/abs/2508.20086"
     },
     {
-      "name": "EVALOOP: Assessing LLM Robustness in Programming from a Self-consistency Perspective",
-      "publisher": "Sen Fang, Weiyuan Ding, Bowen Xu",
+      "name": "Smaller = Weaker? Benchmarking Robustness of Quantized LLMs in Code Generation",
+      "publisher": "Sen Fang, Weiyuan Ding, Antonio Mastropaolo, Bowen Xu",
       "releaseDate": "2025",
-      "url": "https://arxiv.org/abs/2505.12185"
+      "url": "https://arxiv.org/abs/2506.22776"
+    },
+    {
+      "name": "EVALOOOP: A Self-Consistency-Centered Framework for Assessing Large Language Model Robustness in Programming",
+      "publisher": "Sen Fang, Weiyuan Ding, Mengshi Zhang, Zihao Chen, Bowen Xu",
+      "releaseDate": "2026",
+      "url": "https://doi.org/10.1145/3850240"
     },
     {
       "name": "RepairLLaMA: Efficient Representations and Fine-Tuned Adapters for Program Repair",
@@ -168,6 +180,20 @@
   "volunteer": [
     {
       "organization": "NC State University",
+      "position": "Teaching Assistant — CSC 520: Artificial Intelligence",
+      "startDate": "2026-08-01",
+      "endDate": "2026-12-31",
+      "summary": "Fall 2026"
+    },
+    {
+      "organization": "NC State University",
+      "position": "Teaching Assistant — CSC 522: Automated Learning and Data Analysis",
+      "startDate": "2026-08-01",
+      "endDate": "2026-12-31",
+      "summary": "Fall 2026"
+    },
+    {
+      "organization": "NC State University",
       "position": "Teaching Assistant — CSC 326: Software Engineering",
       "startDate": "2024-08-01",
       "endDate": "2025-05-31",
@@ -182,6 +208,11 @@
     }
   ],
   "awards": [
+    {
+      "title": "Qualcomm Innovation Fellowship 2026 — Finalist (North America)",
+      "date": "2026-04-07",
+      "awarder": "Qualcomm"
+    },
     {
       "title": "Outstanding Student Award",
       "date": "2018-06-01",
