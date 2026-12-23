@@ -59,7 +59,7 @@
       {% if include.zoomable %}
         data-zoomable
       {% endif %}
-      onerror="this.onerror=null; $('.responsive-img-srcset').remove();"
+      onerror="this.onerror=null; this.parentNode.querySelector('source')?.remove();"
     >
   </picture>
 
