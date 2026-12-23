@@ -17,6 +17,8 @@
       {% include moonweed_hero.liquid %}
     {% endif %}
 
+    {% include side_scenes.liquid %}
+
     <!-- Content -->
     <div class="container mt-5" role="main">
       {% if page.toc and page.toc.sidebar %}
@@ -65,5 +67,6 @@
     {% include scripts/progressBar.liquid %}
     {% include scripts/wechatModal.liquid %}
     {% include scripts/imageLayouts.liquid %}
+    <script async src="{{ '/assets/js/moonweed.js' | relative_url | bust_file_cache }}"></script>
   </body>
 </html>

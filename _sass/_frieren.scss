@@ -50,7 +50,7 @@ html[data-theme="dark"] {
 // Banner
 
 .moonweed-hero {
-  height: 260px;
+  height: clamp(260px, 20vw, 420px);
   overflow: hidden;
   background: var(--sky-mid);
 
@@ -317,14 +317,175 @@ footer.sticky-bottom {
   text-align: center;
 
   svg { width: 100%; height: auto; overflow: visible; }
-  .lid { transform-box: fill-box; transform-origin: 50% 100%; animation: mw-chomp 2.6s ease-in-out infinite; }
+  .lid { transform-box: fill-box; transform-origin: 0 100%; animation: mw-chomp 1.1s ease-in-out infinite alternate; }
 }
 
-@keyframes mw-chomp {
-  0%, 55%, 100% { transform: translateY(0); }
-  65%, 80% { transform: translateY(-13px) rotate(-3deg); }
+
+@keyframes mw-chomp { from { transform: rotate(-13deg); } to { transform: rotate(-19deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mimic * { animation: none !important; }
+  .mimic .lid { transform: rotate(-15deg); }
+}
+
+// Side margins on wide screens
+
+.side-scenes { display: none; }
+
+@media screen and (min-width: 1280px) {
+  .side-scenes { display: block; }
+
+  .side-scene {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: -1;
+    width: calc((100vw - #{$max-content-width}) / 2 - 20px);
+    max-width: 440px;
+    overflow: hidden;
+    pointer-events: none;
+
+    &.left { left: 0; }
+    &.right { right: 0; }
+
+    svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: auto;
+    }
+
+    .stem { stroke: var(--stem); stroke-width: 2.4; fill: none; }
+    .leaf { fill: var(--stem); opacity: 0.85; }
+    .sway {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: mw-sway 3.6s ease-in-out infinite alternate;
+    }
+    .float { animation: mw-float 2.8s ease-in-out infinite alternate; }
+    .spark { fill: var(--mw-gold); animation: mw-twinkle 1.1s ease-in-out infinite alternate; }
+    .page { animation: mw-page 7s ease-in-out infinite; }
+    .p2 { animation-delay: 0.5s; }
+    .hop {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: mw-hop 5s ease-in-out infinite;
+    }
+    .sigil {
+      fill: none;
+      stroke: var(--global-theme-color);
+      stroke-width: 1.2;
+      opacity: 0.28;
+      animation: mw-spin 40s linear infinite;
+      transition: opacity 0.4s ease, stroke-width 0.4s ease;
+    }
+
+    // Staff
+    .float-staff { animation: mw-staff 4s ease-in-out infinite alternate; }
+    .orb { animation: mw-orb 1.8s ease-in-out infinite alternate; }
+    .caster { transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.6, 1); }
+    svg { overflow: visible; transition: transform 0.3s ease-out; }
+
+    &.casting {
+      .caster { transform: translateY(-14px); }
+      .sigil { opacity: 0.95; stroke-width: 2.4; stroke: var(--mw-gold); }
+      .orb { filter: drop-shadow(0 0 9px #ff6b78); }
+    }
+  }
+
+  .fall {
+    position: absolute;
+    top: -20px;
+    width: 9px;
+    height: 13px;
+    border-radius: 80% 10% 80% 10%;
+    background: var(--petal);
+    opacity: 0;
+    animation: mw-fall 13s linear infinite;
+  }
+
+  @for $i from 1 through 6 {
+    .f#{$i} { left: #{$i * 15 - 8%}; animation-delay: #{$i * -4.9}s; }
+    .right .f#{$i} { animation-delay: #{$i * -4.9 - 2.7}s; }
+  }
+
+  .shoot { display: none; }
+
+  html[data-theme="dark"] .shoot {
+    display: block;
+    position: absolute;
+    top: 12%;
+    right: 0;
+    width: 110px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #fff, transparent);
+    opacity: 0;
+    animation: mw-shoot 7s ease-in infinite;
+  }
+
+  .s2 { margin-top: 90px; margin-right: 60px; animation-delay: 3.1s !important; }
+  .right .shoot { animation-delay: 1.6s; }
+}
+
+@keyframes mw-sway { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+@keyframes mw-float { from { transform: translateY(9px) rotate(-3deg); } to { transform: translateY(-12px) rotate(3deg); } }
+@keyframes mw-page { 0%, 45% { transform: scaleX(1); } 62%, 100% { transform: scaleX(-1); } }
+@keyframes mw-hop {
+  0%, 70%, 100% { transform: none; }
+  76% { transform: translateY(-12px) rotate(-4deg); }
+  83% { transform: rotate(3deg); }
+  89% { transform: translateY(-5px) rotate(-2deg); }
+}
+@keyframes mw-staff { from { transform: rotate(-2deg); } to { transform: rotate(2.5deg); } }
+@keyframes mw-orb { to { fill: #ff8a93; } }
+@keyframes mw-shoot {
+  0% { opacity: 0; transform: rotate(-28deg) translateX(60px); }
+  4% { opacity: 1; }
+  16%, 100% { opacity: 0; transform: rotate(-28deg) translateX(-380px); }
+}
+@keyframes mw-burst {
+  0% { opacity: 1; transform: scale(0.2); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1); }
+}
+@keyframes mw-bubble { 0%, 100% { opacity: 0; transform: translateY(6px); } 12%, 85% { opacity: 1; transform: none; } }
+@keyframes mw-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  10%, 75% { opacity: 0.65; }
+  100% { opacity: 0; transform: translate(50px, 95vh) rotate(560deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mimic .lid { animation: none; }
+  .side-scenes * { animation: none !important; }
+}
+
+// Spell effects created by assets/js/moonweed.js
+
+.spell-petal {
+  position: fixed;
+  z-index: 5;
+  width: 22px;
+  height: 22px;
+  margin: -11px;
+  pointer-events: none;
+  background: url("../img/moonweed.svg") center / contain no-repeat;
+  animation: mw-burst 2.2s cubic-bezier(0.15, 0.7, 0.4, 1) forwards;
+}
+
+.spell-bubble {
+  position: fixed;
+  z-index: 6;
+  max-width: 190px;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--mw-line);
+  border-radius: 12px;
+  background: var(--global-card-bg-color);
+  box-shadow: var(--mw-shadow);
+  font-family: $font-family-heading;
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.35;
+  pointer-events: none;
+  animation: mw-bubble 3s ease forwards;
 }
