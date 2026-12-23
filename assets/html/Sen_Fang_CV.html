@@ -12,11 +12,11 @@
     --ink-soft: #3d3d3d;
     --ink-muted: #6b6b6b;
     --ink-faint: #9a9a9a;
-    --accent: #1e3a5f;
-    --accent-light: #2d5a8e;
-    --accent-wash: #e8f0f8;
+    --accent: #2f4d8f;
+    --accent-light: #3f62ad;
+    --accent-wash: #e9effb;
     --accent-glow: #3a7bd5;
-    --paper: #fafaf8;
+    --paper: #ffffff;
     --rule: #d4d0c8;
     --serif: 'Cormorant Garamond', Georgia, serif;
     --sans: 'DM Sans', -apple-system, sans-serif;
@@ -47,6 +47,7 @@
     box-shadow: none;
     position: relative;
     padding: 20px 24px 28px 30px;
+    border-radius: 12px;
   }
 
   /* Decorative side stripe — hidden when embedded, visible when standalone */
@@ -116,7 +117,7 @@
 
   /* ═══════ FOCUS BANNER ═══════ */
   .focus-banner {
-    background: linear-gradient(135deg, var(--accent) 0%, #2a4f7a 100%);
+    background: linear-gradient(135deg, var(--accent) 0%, #4a70bf 100%);
     color: white;
     padding: 16px 24px;
     margin: 18px 0 20px 0;
@@ -346,6 +347,17 @@
     margin-bottom: 2px;
   }
   .skill-row .skill-items { font-size: 12px; color: var(--ink-muted); line-height: 1.55; }
+
+  /* Dark mode: attribute is mirrored from the parent page */
+  @media screen {
+    html[data-theme="dark"] {
+      --ink: #e6ebf8; --ink-soft: #cbd4ea; --ink-muted: #a9b4d0; --ink-faint: #8792b0;
+      --accent: #9db8f2; --accent-light: #b7cbf7; --accent-wash: #27345f; --accent-glow: #7ba2f5;
+      --paper: #182040; --rule: #35426e;
+    }
+    html[data-theme="dark"] .highlight-card { background: #1f2950; }
+    html[data-theme="dark"] .focus-banner { background: linear-gradient(135deg, #24336a 0%, #30457f 100%); }
+  }
 </style>
 </head>
 <body>
@@ -390,14 +402,14 @@
     <div class="highlights-grid">
       <div class="highlight-card">
         <div class="hl-title"><a href="https://github.com/secureai4code/Aegis" style="color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent)">AEGIS</a></div>
-        <div class="hl-venue">ACM SIGPLAN OOPSLA 2026 <span class="hl-tag sub">Under Review</span></div>
+        <div class="hl-venue">arXiv 2026 <span class="hl-tag sub">Preprint</span></div>
         <div class="hl-body">
           A <strong>multi-agent framework</strong> that decouples vulnerability detection into clue discovery and vulnerability reasoning. Uses <strong>Joern CPG queries</strong> for repo-level context augmentation on suspicious code lines, precisely controlling context length and accuracy for scalable detection.
         </div>
       </div>
       <div class="highlight-card">
         <div class="hl-title"><a href="https://evalooop.github.io/" style="color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent)">EVALOOOP</a></div>
-        <div class="hl-venue">ACM TOSEM <span class="hl-tag rev">Major Revision</span></div>
+        <div class="hl-venue">ACM TOSEM, 2026 <span class="hl-tag spo">Accepted</span></div>
         <div class="hl-body">
           A <strong>self-consistency-centered framework</strong> for evaluating LLM robustness in code generation. Benchmarks 20+ LLMs across quantization levels and prompt perturbations, revealing <strong>systematic reliability gaps</strong> in code LLMs with practical implications for model deployment.
         </div>
@@ -485,14 +497,22 @@
 
     <div class="pub">
       <span class="pub-num">[1]</span>
-      <span class="me">S. Fang</span>, W. Ding, B. Xu.
-      <span class="title">"AEGIS: Multi-Agent CPG-Augmented Framework for Automated Vulnerability Detection."</span>
-      <span class="venue">Submitted to ACM SIGPLAN OOPSLA, 2026.</span>
-      <span class="tag review">Under Review</span>
+      <span class="me">S. Fang</span>, W. Ding, Z. Cao, Z. Yang, B. Xu.
+      <span class="title">"AEGIS: From Clues to Verdicts – Graph-Guided Deep Vulnerability Reasoning via Dialectics and Meta-Auditing."</span>
+      <span class="venue">arXiv:2603.20637, 2026.</span>
+      <span class="tag review">Preprint</span>
     </div>
 
     <div class="pub">
       <span class="pub-num">[2]</span>
+      Y. Huang, J. Li, B. Hu, <span class="me">S. Fang</span>, Y. Li, P. Yang.
+      <span class="title">"Detecting Malicious Intents in Smart Contracts with Pre-trained Programming Language Models."</span>
+      <span class="venue">arXiv:2508.20086, 2025.</span>
+      <span class="tag review">Preprint</span>
+    </div>
+
+    <div class="pub">
+      <span class="pub-num">[3]</span>
       Y. Huang, <span class="me">S. Fang</span>, J. Li, J. Tao, B. Hu, T. Zhang.
       <span class="title">"Deep Smart Contract Intent Detection."</span>
       <span class="venue">IEEE SANER 2025.</span>
@@ -500,7 +520,7 @@
     </div>
 
     <div class="pub">
-      <span class="pub-num">[3]</span>
+      <span class="pub-num">[4]</span>
       Y. Li, <span class="me">S. Fang</span>, et al.
       <span class="title">"Enhancing Android Malware Detection: The Influence of ChatGPT on Decision-centric Tasks."</span>
       <span class="venue">ACM TOSEM, 2025.</span>
@@ -510,7 +530,7 @@
     <div class="pub-group-label">LLM Robustness</div>
 
     <div class="pub">
-      <span class="pub-num">[4]</span>
+      <span class="pub-num">[5]</span>
       <span class="me">S. Fang</span>, W. Ding, A. Mastropaolo, B. Xu.
       <span class="title">"Smaller = Weaker? Benchmarking Robustness of Quantized LLMs in Code Generation."</span>
       <span class="venue">IEEE TSE.</span>
@@ -519,16 +539,15 @@
     </div>
 
     <div class="pub">
-      <span class="pub-num">[5]</span>
-      <span class="me">S. Fang</span>, W. Ding, B. Xu.
+      <span class="pub-num">[6]</span>
+      <span class="me">S. Fang</span>, W. Ding, M. Zhang, Z. Chen, B. Xu.
       <span class="title">"EVALOOOP: A Self-Consistency-Centered Framework for Assessing Large Language Model Robustness in Programming."</span>
-      <span class="venue">ACM TOSEM.</span>
-      <span class="tag revision">Major Revision</span>
+      <span class="venue">ACM TOSEM, 2026.</span>
       <span class="tag top">A*</span>
     </div>
 
     <div class="pub">
-      <span class="pub-num">[6]</span>
+      <span class="pub-num">[7]</span>
       Y. Li, T. Zhang, X. Luo, H. Cai, <span class="me">S. Fang</span>, D. Yuan.
       <span class="title">"Do Pre-trained Language Models Indeed Understand Software Engineering Tasks?"</span>
       <span class="venue">IEEE TSE.</span>
@@ -538,8 +557,8 @@
     <div class="pub-group-label">Automated Program Repair &amp; Code Optimization</div>
 
     <div class="pub">
-      <span class="pub-num">[7]</span>
-      <span class="me">S. Fang</span>*, A. Silva*, M. Monperrus.
+      <span class="pub-num">[8]</span>
+      A. Silva*, <span class="me">S. Fang</span>*, M. Monperrus.
       <span class="title">"RepairLLaMA: Efficient Representations and Fine-Tuned Adapters for Program Repair."</span>
       <span class="venue">IEEE TSE, 2025.</span>
       <span class="tag top">A*</span>
@@ -547,7 +566,7 @@
     </div>
 
     <div class="pub">
-      <span class="pub-num">[8]</span>
+      <span class="pub-num">[9]</span>
       Z. Chen, <span class="me">S. Fang</span>, M. Monperrus.
       <span class="title">"Supersonic: Learning to Generate Source Code Optimizations in C/C++."</span>
       <span class="venue">IEEE TSE, 2024.</span>
@@ -555,7 +574,7 @@
     </div>
 
     <div class="pub">
-      <span class="pub-num">[9]</span>
+      <span class="pub-num">[10]</span>
       B. Baudry, K. Etemadi, <span class="me">S. Fang</span>, et al.
       <span class="title">"Generative AI to Generate Test Data Generators."</span>
       <span class="venue">IEEE Software.</span>
@@ -564,7 +583,7 @@
     <div class="pub-group-label">Mining Software Engineering &amp; Code Intelligence</div>
 
     <div class="pub">
-      <span class="pub-num">[10]</span>
+      <span class="pub-num">[11]</span>
       <span class="me">S. Fang</span>, T. Zhang, Y. Tan, H. Jiang, X. Xia, X. Sun.
       <span class="title">"RepresentThemAll: A Universal Learning Representation of Bug Reports."</span>
       <span class="venue">ICSE 2023.</span>
@@ -572,7 +591,7 @@
     </div>
 
     <div class="pub">
-      <span class="pub-num">[11]</span>
+      <span class="pub-num">[12]</span>
       D. Yuan*, <span class="me">S. Fang</span>*, T. Zhang, Z. Xu, X. Luo.
       <span class="title">"Java Code Clone Detection by Exploiting Semantic and Syntax Information from Intermediate Code-Based Graph."</span>
       <span class="venue">IEEE TR, 2022.</span>
@@ -581,7 +600,7 @@
     </div>
 
     <div class="pub page-break">
-      <span class="pub-num">[12]</span>
+      <span class="pub-num">[13]</span>
       <span class="me">S. Fang</span>, T. Zhang, Y. Tan, Z. Xu, Z. Yuan, L. Meng.
       <span class="title">"PRHAN: Automated Pull Request Description Generation Based on Hybrid Attention Network."</span>
       <span class="venue">JSS, 2022.</span>
@@ -589,7 +608,7 @@
     </div>
 
     <div class="pub">
-      <span class="pub-num">[13]</span>
+      <span class="pub-num">[14]</span>
       <span class="me">S. Fang</span>*, Y. Tan*, T. Zhang, Z. Xu, H. Liu.
       <span class="title">"Effective Prediction of Bug-Fixing Priority via Weighted Graph Convolutional Networks."</span>
       <span class="venue">IEEE TR, 2021.</span>
@@ -598,7 +617,7 @@
     </div>
 
     <div class="pub">
-      <span class="pub-num">[14]</span>
+      <span class="pub-num">[15]</span>
       <span class="me">S. Fang</span>, Y. Tan, T. Zhang, Y. Liu.
       <span class="title">"Self-Attention Networks for Code Search."</span>
       <span class="venue">IST, 2021.</span>
@@ -606,7 +625,7 @@
     </div>
 
     <div class="pub">
-      <span class="pub-num">[15]</span>
+      <span class="pub-num">[16]</span>
       Y. Tan, J. Chen, W. Shang, T. Zhang, <span class="me">S. Fang</span>, X. Luo, Z. Chen, S. Qi.
       <span class="title">"STRE: An Automated Approach to Suggesting App Developers When to Stop Reading Reviews."</span>
       <span class="venue">IEEE TSE.</span>
@@ -618,6 +637,20 @@
   <div class="two-col">
 
     <div>
+      <div class="section">
+        <div class="section-header">
+          <h2>Teaching</h2>
+          <div class="line"></div>
+        </div>
+        <div class="service-item">
+          <strong>Teaching Assistant, NC State University</strong><br>
+          CSC 520: Artificial Intelligence — Fall 2026<br>
+          CSC 522: Automated Learning and Data Analysis — Fall 2026<br>
+          CSC 326: Software Engineering — Fall 2024 &amp; Spring 2025<br>
+          CSC 484/584: Building Gaming AI — Spring 2025
+        </div>
+      </div>
+
       <div class="section">
         <div class="section-header">
           <h2>Professional Service</h2>
